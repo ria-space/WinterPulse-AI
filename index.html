@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WinterPulse AI - Winter weather intelligence and travel safety platform.">
+    <title>WinterPulse AI | Winter Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">❄</span>
+            <div>
+                <h2>WinterPulse</h2>
+                <small>INTELLIGENCE PLATFORM</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <a class="nav-item active" href="#dashboard">◫ Dashboard</a>
+        <a class="nav-item" href="#conditions">☁ Weather Conditions</a>
+        <a class="nav-item" href="#risk">◉ Risk Intelligence</a>
+        <a class="nav-item" href="#safety">✦ Safety Recommendations</a>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <span>Weather API Connected</span>
+            <p>WinterPulse AI v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">ENVIRONMENTAL INTELLIGENCE</p>
+                <h1>Winter Safety Dashboard</h1>
+                <p class="subtitle">Monitor conditions. Understand risks. Travel smarter.</p>
+            </div>
+
+            <div class="top-right">
+                <span class="live"><span></span> LIVE DATA</span>
+                <span id="currentDate"></span>
+            </div>
+        </header>
+
+        <section class="search-section">
+            <div>
+                <h3>Location Intelligence</h3>
+                <p>Analyse winter conditions for your selected location.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name..." value="Mumbai">
+                <button id="searchBtn" onclick="searchCity()">Analyse Location →</button>
+            </div>
+        </section>
+
+        <section class="location-banner">
+            <div>
+                <p class="eyebrow">CURRENT LOCATION</p>
+                <h2 id="cityName">Mumbai, India</h2>
+                <p id="weatherDescription">Loading environmental conditions...</p>
+            </div>
+
+            <div class="temperature">
+                <span id="temperature">--°</span>
+                <span id="weatherIcon">☁</span>
+            </div>
+        </section>
+
+        <section class="metrics-grid" id="conditions">
+
+            <div class="metric-card">
+                <div class="metric-heading">FEELS LIKE <span>🌡</span></div>
+                <h2 id="feelsLike">--°C</h2>
+                <p>Apparent temperature</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-heading">HUMIDITY <span>💧</span></div>
+                <h2 id="humidity">--%</h2>
+                <p>Relative humidity</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-heading">WIND SPEED <span>〰</span></div>
+                <h2 id="wind">-- km/h</h2>
+                <p>Current wind conditions</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-heading">VISIBILITY <span>◉</span></div>
+                <h2 id="visibility">-- km</h2>
+                <p>Atmospheric visibility</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-heading">AIR QUALITY <span>🌿</span></div>
+                <h2 id="aqi">--</h2>
+                <p id="aqiDescription">US AQI</p>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-heading">PRECIPITATION <span>🌧</span></div>
+                <h2 id="precipitation">-- mm</h2>
+                <p>Current precipitation</p>
+            </div>
+
+        </section>
+
+        <section class="risk-section" id="risk">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PREDICTIVE ANALYTICS</p>
+                    <h2>Winter Risk Intelligence</h2>
+                </div>
+                <span class="badge">RULE-BASED MODEL</span>
+            </div>
+
+            <div class="risk-grid">
+
+                <div class="risk-card">
+                    <p>OVERALL WINTER RISK</p>
+                    <div class="risk-number">
+                        <span id="riskScore">--</span>
+                        <small>/100</small>
+                    </div>
+
+                    <div class="progress">
+                        <div id="riskProgress"></div>
+                    </div>
+
+                    <h3 id="riskLevel">Analysing...</h3>
+                    <p id="riskMessage">Calculating environmental risk.</p>
+                </div>
+
+                <div class="risk-details">
+
+                    <div class="risk-detail">
+                        <div>
+                            <strong>Cold Weather Risk</strong>
+                            <p id="coldMessage">Calculating...</p>
+                        </div>
+                        <span id="coldRisk">--</span>
+                    </div>
+
+                    <div class="risk-detail">
+                        <div>
+                            <strong>Fog Risk</strong>
+                            <p id="fogMessage">Calculating...</p>
+                        </div>
+                        <span id="fogRisk">--</span>
+                    </div>
+
+                    <div class="risk-detail">
+                        <div>
+                            <strong>Wind Risk</strong>
+                            <p id="windMessage">Calculating...</p>
+                        </div>
+                        <span id="windRisk">--</span>
+                    </div>
+
+                    <div class="risk-detail">
+                        <div>
+                            <strong>Air Quality Risk</strong>
+                            <p id="airMessage">Calculating...</p>
+                        </div>
+                        <span id="airRisk">--</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WEATHER TRENDS</p>
+                    <h2>24-Hour Temperature Forecast</h2>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <canvas id="weatherChart"></canvas>
+            </div>
+
+        </section>
+
+        <section class="recommendations" id="safety">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DECISION SUPPORT</p>
+                    <h2>AI-Style Safety Recommendations</h2>
+                    <p class="subtitle">Contextual recommendations generated from current environmental conditions.</p>
+                </div>
+            </div>
+
+            <div id="recommendationList" class="recommendation-list">
+                <div class="recommendation">Analysing weather conditions...</div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>WinterPulse AI © 2026 | Winter Safety Intelligence Platform</p>
+            <p>Weather data: Open-Meteo | Hosted on AWS</p>
+            <p class="disclaimer">Risk scores are experimental, rule-based indicators and are not official weather warnings or medical advice.</p>
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
